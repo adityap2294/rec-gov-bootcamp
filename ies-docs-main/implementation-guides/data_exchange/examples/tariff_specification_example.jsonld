@@ -1,0 +1,54 @@
+{
+  "@context": "../ies_context.jsonld",
+  "objectType": "PROGRAM",
+  "id": "prog-ies-tariff-tou-001",
+  "createdDateTime": "2026-04-10T10:00:00Z",
+  "modificationDateTime": "2026-04-10T10:00:00Z",
+  "programName": "Delhi_Residential_Hybrid_TOU",
+  "attributes": [
+    {
+      "type": "TARIFF_STRUCTURE",
+      "values": ["HYBRID_TOU_SLAB"]
+    },
+    {
+      "type": "SLAB_DEFINITION",
+      "values": [
+        "0-200:4.50",
+        "201-400:6.50",
+        "401-plus:8.00"
+      ]
+    },
+    {
+      "type": "TOU_CAPABILITIES",
+      "values": ["TIME_OF_USE_ENABLED"]
+    },
+    {
+      "type": "TOU_SLOT",
+      "values": [
+        {
+          "timeSlot": "06:00:00-10:00:00",
+          "slotType": "SURCHARGE",
+          "value": 20
+        },
+        {
+          "timeSlot": "18:00:00-22:00:00",
+          "slotType": "SURCHARGE",
+          "value": 25
+        },
+        {
+          "timeSlot": "23:00:00-05:00:00",
+          "slotType": "DISCOUNT",
+          "value": 10
+        }
+      ]
+    }
+  ],
+  "payloadDescriptors": [
+    {
+      "objectType": "EVENT_PAYLOAD_DESCRIPTOR",
+      "payloadType": "PRICE",
+      "units": "KWH",
+      "currency": "INR"
+    }
+  ]
+}

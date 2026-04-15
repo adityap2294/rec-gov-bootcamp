@@ -1,0 +1,33 @@
+{
+  "@context": "../ies_context.jsonld",
+  "objectType": "PROGRAM",
+  "id": "prog-ies-tariff-karnataka-lt_2a_domestic-001",
+  "createdDateTime": "2026-04-13T10:57:36Z",
+  "modificationDateTime": "2026-04-13T10:57:36Z",
+  "programName": "Karnataka_LT-2a_Domestic",
+  "attributes": [
+    {
+      "type": "TARIFF_STRUCTURE",
+      "values": [
+        "TELESCOPIC"
+      ]
+    },
+    {
+      "type": "SLAB_DEFINITION",
+      "values": [
+        "0-30:4.15",
+        "31-100:5.60",
+        "101-200:7.15",
+        "201-plus:8.20"
+      ]
+    }
+  ],
+  "payloadDescriptors": [
+    {
+      "objectType": "EVENT_PAYLOAD_DESCRIPTOR",
+      "payloadType": "PRICE",
+      "units": "KWH",
+      "currency": "INR"
+    }
+  ]
+}

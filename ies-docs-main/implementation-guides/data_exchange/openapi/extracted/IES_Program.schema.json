@@ -1,0 +1,333 @@
+{
+  "$id": "https://india-energy-stack.github.io/schemas/IES_Program.schema.json",
+  "description": "A tariff specification consistent with oadr:program metadata, extended \nfor JSON-LD and IES-specific policy attributes.\n",
+  "type": "object",
+  "required": [
+    "id",
+    "createdDateTime",
+    "modificationDateTime",
+    "objectType",
+    "programName"
+  ],
+  "allOf": [
+    {
+      "type": "object",
+      "description": "metadata common to all addressable objects. Values provided by VTN on object creation.",
+      "required": [
+        "id",
+        "createdDateTime",
+        "modificationDateTime",
+        "objectType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]*$",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "URL safe VTN assigned object ID.",
+          "example": "object-999"
+        },
+        "createdDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "datetime in RFC 3339 format",
+          "example": "2023-06-15T09:30:00+00:00"
+        },
+        "modificationDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "datetime in RFC 3339 format",
+          "example": "2023-06-15T09:30:00+00:00"
+        },
+        "objectType": {
+          "type": "string",
+          "description": "Types of objects addressable through API.",
+          "example": "EVENT",
+          "enum": [
+            "PROGRAM",
+            "EVENT",
+            "REPORT",
+            "SUBSCRIPTION",
+            "VEN",
+            "RESOURCE"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "@context": {
+          "type": "string",
+          "example": "../ies_context.jsonld"
+        },
+        "programName": {
+          "type": "string",
+          "description": "Short name to uniquely identify program.",
+          "minLength": 1,
+          "maxLength": 128,
+          "example": "ResTOU"
+        },
+        "intervalPeriod": {
+          "type": "object",
+          "description": "Defines temporal aspects of intervals.\nA start of \"0001-01-01\" or \"0001-01-01T00:00:00\" may indicate 'now'. See User Guide.\nA duration of \"P9999Y\" may indicate infinity. See User Guide.\nA randomizeStart indicates absolute range of client applied offset to start. See User Guide.\n",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time",
+              "description": "datetime in RFC 3339 format",
+              "example": "2023-06-15T09:30:00+00:00"
+            },
+            "duration": {
+              "type": "string",
+              "pattern": "^(-?)P(?=\\d|T\\d)(?:(\\d+)Y)?(?:(\\d+)M)?(?:(\\d+)([DW]))?(?:T(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+(?:\\.\\d+)?)S)?)?$",
+              "description": "duration in ISO 8601 format",
+              "example": "PT1H",
+              "default": "PT0S"
+            },
+            "randomizeStart": {
+              "type": "string",
+              "pattern": "^(-?)P(?=\\d|T\\d)(?:(\\d+)Y)?(?:(\\d+)M)?(?:(\\d+)([DW]))?(?:T(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+(?:\\.\\d+)?)S)?)?$",
+              "description": "duration in ISO 8601 format",
+              "example": "PT1H",
+              "default": "PT0S"
+            }
+          }
+        },
+        "programDescriptions": {
+          "type": "array",
+          "description": "A list of programDescriptions",
+          "items": {
+            "required": [
+              "URL"
+            ],
+            "properties": {
+              "URL": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 2,
+                "maxLength": 8000,
+                "description": "A human or machine readable program description",
+                "example": "https://www.myCorporation.com/myProgramDescription"
+              }
+            }
+          },
+          "nullable": true,
+          "default": null
+        },
+        "payloadDescriptors": {
+          "type": "array",
+          "description": "A list of payloadDescriptors.",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "Contextual information used to interpret event valuesMap values.\nE.g. a PRICE payload simply contains a price value, an\nassociated descriptor provides necessary context such as units and currency.\n",
+                "required": [
+                  "objectType",
+                  "payloadType"
+                ],
+                "properties": {
+                  "objectType": {
+                    "type": "string",
+                    "description": "Used as discriminator.",
+                    "enum": [
+                      "EVENT_PAYLOAD_DESCRIPTOR"
+                    ]
+                  },
+                  "payloadType": {
+                    "type": "string",
+                    "description": "Represents the nature of values.\n\nSee enumerations in Definitions for defined string values, or use privately defined strings\n",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "example": "PRICE"
+                  },
+                  "units": {
+                    "type": "string",
+                    "description": "Units of measure.",
+                    "example": "KWH",
+                    "nullable": true,
+                    "default": null,
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "Currency of price payload.",
+                    "example": "USD",
+                    "nullable": true,
+                    "default": null
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "description": "Contextual information used to interpret report payload values.\nE.g. a USAGE payload simply contains a usage value, an\nassociated descriptor provides necessary context such as units and data quality.\n",
+                "required": [
+                  "objectType",
+                  "payloadType"
+                ],
+                "properties": {
+                  "objectType": {
+                    "type": "string",
+                    "description": "Used as discriminator.",
+                    "enum": [
+                      "REPORT_PAYLOAD_DESCRIPTOR"
+                    ]
+                  },
+                  "payloadType": {
+                    "type": "string",
+                    "description": "Represents the nature of values.\n\nSee enumerations in Definitions for defined string values, or use privately defined strings\n",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "example": "USAGE"
+                  },
+                  "readingType": {
+                    "type": "string",
+                    "description": "Represents the type of reading.\n\nSee enumerations in Definitions for defined string values, or use privately defined strings\n",
+                    "example": "DIRECT_READ",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "nullable": true,
+                    "default": null
+                  },
+                  "units": {
+                    "type": "string",
+                    "description": "Units of measure.",
+                    "example": "KWH",
+                    "nullable": true,
+                    "default": null,
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "accuracy": {
+                    "type": "number",
+                    "format": "float",
+                    "description": "A quantification of the accuracy of a set of payload values.",
+                    "example": 0.0,
+                    "nullable": true,
+                    "default": null
+                  },
+                  "confidence": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "A quantification of the confidence in a set of payload values.",
+                    "example": 100,
+                    "nullable": true,
+                    "default": null
+                  }
+                }
+              }
+            ],
+            "discriminator": {
+              "propertyName": "objectType"
+            }
+          },
+          "nullable": true,
+          "default": null
+        },
+        "targets": {
+          "type": "array",
+          "description": "A list of targets.",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "User generated target string.",
+            "example": "group-1"
+          },
+          "nullable": true,
+          "default": null
+        },
+        "attributes": {
+          "type": "array",
+          "description": "A list of IES_Attribute objects describing policy attributes.",
+          "items": {
+            "description": "IES-specific attribute mapping for Slab and ToU billing.\nWhile compatible with the oadr:valuesMap shape, this component supports \nadvanced objects (like TOU_Adjustment) in its values array.\n",
+            "type": "object",
+            "required": [
+              "type",
+              "values"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "description": "Represents the nature of values.",
+                "enum": [
+                  "TARIFF_STRUCTURE",
+                  "SLAB_DEFINITION",
+                  "TOU_CAPABILITIES",
+                  "TOU_SLOT",
+                  "TOU_PEAK_MORNING",
+                  "TOU_PEAK_EVENING",
+                  "TOU_SURCHARGE_PERCENT",
+                  "TOU_OFF_PEAK_REBATE_PERCENT"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "description": "A list of data points.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "timeSlot",
+                        "slotType",
+                        "value"
+                      ],
+                      "properties": {
+                        "timeSlot": {
+                          "type": "string",
+                          "description": "Time range in HH:MM:SS-HH:MM:SS format",
+                          "example": "06:00:00-10:00:00"
+                        },
+                        "slotType": {
+                          "type": "string",
+                          "enum": [
+                            "SURCHARGE",
+                            "DISCOUNT"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "description": "The adjustment value (percentage or absolute)"
+                        },
+                        "unit": {
+                          "type": "string",
+                          "description": "Unit of the adjustment value",
+                          "default": "PERCENT",
+                          "enum": [
+                            "PERCENT",
+                            "INR_PER_KWH"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

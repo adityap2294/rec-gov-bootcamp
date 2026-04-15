@@ -1,0 +1,46 @@
+{
+  "policy_pack_id": "prog-ies-tariff-delhi-lt_domestic-001",
+  "policy_pack_name": "Delhi_LT_Domestic_TOU",
+  "policy_pack_hash": "8153a57e11abd72d8c46f2f8a954f669e88bfef651af988a41078e9bd925078a",
+  "billing_summary": {
+    "total_consumption_kwh": 26.9,
+    "base_energy_charge": 80.7,
+    "tou_adjustment": 11.02,
+    "adjusted_energy_charge": 91.72,
+    "fixed_charge": 75.0,
+    "electricity_duty": 4.59,
+    "pension_surcharge": 4.59,
+    "total_bill": 175.9
+  },
+  "slab_breakdown": [
+    {
+      "slab": "0-200",
+      "units": 26.9,
+      "rate": 3.0,
+      "charge": 80.7
+    }
+  ],
+  "tou_info": {
+    "enabled": true,
+    "avg_multiplier": 1.1366
+  },
+  "intervals_processed": 10,
+  "quality_issues": [
+    {
+      "resource": "METER_DELHI_RES_001",
+      "interval_id": 5,
+      "issue": "ESTIMATED \u2014 included in billing but flagged"
+    },
+    {
+      "resource": "METER_DELHI_RES_001",
+      "interval_id": 8,
+      "issue": "MISSING \u2014 reading excluded from billing"
+    }
+  ],
+  "determinism_proof": {
+    "note": "Same policy_pack + same meter_data = same bill. Always.",
+    "policy_pack_hash": "8153a57e11abd72d8c46f2f8a954f669e88bfef651af988a41078e9bd925078a",
+    "meter_data_hash": "6de8d998cb82dc3ecef8c840a3934068a609e8e45ccdfdf1002978bae323b368",
+    "bill_hash": "fc3df60d1c98251533c79bff2c0f7d6a533d0bda86d5ce0e41910fe31dd55c63"
+  }
+}

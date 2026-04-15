@@ -1,0 +1,95 @@
+openapi: 3.1.0
+info:
+  title: IES Energy Data Exchange Schemas
+  version: 1.0.0
+  description: |
+    Formal schema-only specification of the India Energy Stack (IES) Data Exchange.
+    This specification strictly inherits from OpenADR 3.1.0 and provides
+    semantic extensions for machine-readable policy (Slab/ToU).
+
+components:
+  schemas:
+    IES_Report:
+      description: |
+        A telemetry report consistent with oadr:report, extended for JSON-LD.
+      allOf:
+        - $ref: 'openadr3.yaml#/components/schemas/report'
+        - type: object
+          properties:
+            "@context":
+              type: string
+              example: "../ies_context.jsonld"
+
+    IES_Program:
+      description: |
+        A tariff specification consistent with oadr:program metadata, extended 
+        for JSON-LD and IES-specific policy attributes.
+      type: object
+      required: [id, createdDateTime, modificationDateTime, objectType, programName]
+      allOf:
+        - $ref: 'openadr3.yaml#/components/schemas/objectMetadata'
+        - type: object
+          properties:
+            "@context":
+              type: string
+              example: "../ies_context.jsonld"
+            programName:
+              $ref: 'openadr3.yaml#/components/schemas/programRequest/properties/programName'
+            intervalPeriod:
+              $ref: 'openadr3.yaml#/components/schemas/programRequest/properties/intervalPeriod'
+            programDescriptions:
+              $ref: 'openadr3.yaml#/components/schemas/programRequest/properties/programDescriptions'
+            payloadDescriptors:
+              $ref: 'openadr3.yaml#/components/schemas/programRequest/properties/payloadDescriptors'
+            targets:
+              $ref: 'openadr3.yaml#/components/schemas/programRequest/properties/targets'
+            attributes:
+              type: array
+              description: A list of IES_Attribute objects describing policy attributes.
+              items:
+                $ref: '#/components/schemas/IES_Attribute'
+
+    IES_Attribute:
+      description: |
+        IES-specific attribute mapping for Slab and ToU billing.
+        While compatible with the oadr:valuesMap shape, this component supports 
+        advanced objects (like TOU_Adjustment) in its values array.
+      type: object
+      required: [type, values]
+      properties:
+        type:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Represents the nature of values.
+          enum: [TARIFF_STRUCTURE, SLAB_DEFINITION, TOU_CAPABILITIES, TOU_SLOT, TOU_PEAK_MORNING, TOU_PEAK_EVENING, TOU_SURCHARGE_PERCENT, TOU_OFF_PEAK_REBATE_PERCENT]
+        values:
+          type: array
+          description: A list of data points.
+          items:
+            anyOf:
+              - type: string
+              - type: number
+              - type: integer
+              - type: boolean
+              - $ref: '#/components/schemas/TOU_Adjustment'
+
+    TOU_Adjustment:
+      type: object
+      required: [timeSlot, slotType, value]
+      properties:
+        timeSlot:
+          type: string
+          description: Time range in HH:MM:SS-HH:MM:SS format
+          example: "06:00:00-10:00:00"
+        slotType:
+          type: string
+          enum: [SURCHARGE, DISCOUNT]
+        value:
+          type: number
+          description: The adjustment value (percentage or absolute)
+        unit:
+          type: string
+          description: Unit of the adjustment value
+          default: PERCENT
+          enum: [PERCENT, INR_PER_KWH]

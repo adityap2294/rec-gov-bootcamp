@@ -1,0 +1,32 @@
+{
+  "context": {
+    "networkId": "nfh.global/testnet-ddm",
+    "action": "discover",
+    "version": "2.0.0",
+    "location": {
+      "country": {
+        "code": "IND"
+      },
+      "city": {
+        "code": "std:DEL"
+      }
+    },
+    "bapId": "bap.example.com",
+    "bapUri": "https://bap.example.com",
+    "schemaContext": [
+      "https://raw.githubusercontent.com/beckn/DDM/main/specification/schema/DatasetItem/v1/context.jsonld"
+    ],
+    "transactionId": "550e8400-e29b-41d4-a716-446655440100",
+    "messageId": "550e8400-e29b-41d4-a716-446655440101",
+    "ttl": "PT10M",
+    "timestamp": "2025-02-15T10:00:00Z"
+  },
+  "message": {
+    "intent": {
+      "filters": {
+        "type": "jsonpath",
+        "expression": "$.catalogs[*].resources[*] ? (@.isActive == true)"
+      }
+    }
+  }
+}

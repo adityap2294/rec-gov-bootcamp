@@ -1,0 +1,29 @@
+# Go build artifacts
+beckn-onix/beckn-adapter
+beckn-onix/plugins/*.so
+beckn-onix/plugins/**/*.so
+
+# beckn-onix git history (it's a cloned repo)
+beckn-onix/.git/
+
+# Go module cache
+beckn-onix/vendor/
+
+# Environment files
+.env
+*.env
+
+# OS files
+.DS_Store
+**/.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Logs
+logs/
+*.log

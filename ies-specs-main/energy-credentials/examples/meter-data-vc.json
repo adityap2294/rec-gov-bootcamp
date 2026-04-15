@@ -1,0 +1,96 @@
+{
+  "@context": [
+    "https://www.w3.org/2018/credentials/v1",
+    "https://schema.org/",
+    "https://nfh-trust-labs.github.io/vc-schemas/energy-credentials/meter-data-vc/context.jsonld"
+  ],
+  "id": "urn:uuid:e5f6a7b8-9012-34cd-ef01-567890123456",
+  "type": ["VerifiableCredential", "MeterDataCredential"],
+  "issuer": {
+    "id": "did:web:bescom.karnataka.gov.in",
+    "name": "BESCOM - Bangalore Electricity Supply Company",
+    "licenseNumber": "KERC/DL/BESCOM/2024"
+  },
+  "issuanceDate": "2025-01-16T06:00:00Z",
+  "credentialStatus": {
+    "id": "https://dedi.global/dedi/query/did:web:bescom.karnataka.gov.in/VC_revocation_registry",
+    "type": "dediregistry"
+  },
+  "credentialSubject": {
+    "id": "did:example:consumer:priya123",
+    "customerProfile": {
+      "customerNumber": "BESCOM-2025-MR4-567890",
+      "meterNumber": "BESCOM-SM-2025-789456",
+      "meterType": "Smart"
+    },
+    "meterData": {
+      "serviceKind": "electricity",
+      "timeZone": "Asia/Kolkata",
+      "readingType": {
+        "commodity": "electricitySecondaryMetered",
+        "flowDirection": "forward",
+        "uom": "Wh",
+        "powerOfTenMultiplier": 0,
+        "accumulationBehaviour": "deltaData",
+        "intervalLength": 900,
+        "currency": "INR",
+        "measurementKind": "energy",
+        "phase": "notApplicable"
+      },
+      "qualityOfReading": "validated",
+      "coveragePeriod": {
+        "start": "2025-01-15T18:30:00Z",
+        "end": "2025-01-15T19:30:00Z"
+      },
+      "intervalBlocks": [
+        {
+          "interval": {
+            "start": "2025-01-15T18:30:00Z",
+            "duration": 3600
+          },
+          "intervalReadings": [
+            {
+              "timePeriod": {
+                "start": "2025-01-15T18:30:00Z",
+                "duration": 900
+              },
+              "value": 425,
+              "cost": 3188
+            },
+            {
+              "timePeriod": {
+                "start": "2025-01-15T18:45:00Z",
+                "duration": 900
+              },
+              "value": 390,
+              "cost": 2925
+            },
+            {
+              "timePeriod": {
+                "start": "2025-01-15T19:00:00Z",
+                "duration": 900
+              },
+              "value": 550,
+              "cost": 5500
+            },
+            {
+              "timePeriod": {
+                "start": "2025-01-15T19:15:00Z",
+                "duration": 900
+              },
+              "value": 480,
+              "cost": 4800
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "proof": {
+    "type": "Ed25519Signature2020",
+    "created": "2025-01-16T06:00:00Z",
+    "verificationMethod": "did:web:bescom.karnataka.gov.in#key-1",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "z58DAdFfa9SkqZMVPxAQpic7ndTaXoT..."
+  }
+}
